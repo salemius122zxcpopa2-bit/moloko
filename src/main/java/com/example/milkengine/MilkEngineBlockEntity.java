@@ -38,8 +38,8 @@ public class MilkEngineBlockEntity extends GeneratingKineticBlockEntity {
     private int burnTicks = 0;
     private boolean active = false;
 
-    public MilkEngineBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-        super(type, pos, state);
+    public MilkEngineBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.MILK_ENGINE.get(), pos, state);
     }
 
     public FluidTank getTank() {
