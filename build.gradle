@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = neo_version
+    runs {
+        client { client() }
+        server { server(); programArgument '--nogui' }
+    }
+    mods {
+        "${mod_id}" { sourceSet sourceSets.main }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.createmod.net' }          // Ponder, Flywheel
+    maven { url = 'https://maven.ithundxr.dev/snapshots' } // Registrate
+    maven {
+        url = 'https://cursemaven.com'
+        content { includeGroup 'curse.maven' }
+    }
+}
+
+dependencies {
+    // Create 6.0.10 for 1.21.1
+    implementation "curse.maven:create-328085:${create_curse_file}"
+
+    // Если для запуска/компиляции не хватает классов Flywheel / Ponder / Registrate,
+    // добавьте их сюда. Точные версии смотрите в gradle.properties репозитория Create
+    // (ветка mc1.21.1), они лежат на maven.createmod.net и maven.ithundxr.dev.
+    // implementation "dev.engine-room.flywheel:flywheel-neoforge-1.21.1:<версия>"
+    // implementation "net.createmod.ponder:ponder-neoforge:<версия>+mc1.21.1"
+    // implementation "com.tterrag.registrate:Registrate:<версия>"
+}
+
+tasks.withType(ProcessResources).configureEach {
+    var props = [mod_id: mod_id, mod_name: mod_name, mod_version: mod_version,
+                 minecraft_version: minecraft_version, neo_version: neo_version]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
